@@ -6,7 +6,7 @@ resource "aws_instance" "first_server" {
   vpc_security_group_ids = ["sg-0b6d4adb659d5045b"]
 
   provisioner "local-exec" {
-    command = "echo ${self.public_ip} > server_ip.txt
+    command = "echo ${self.public_ip} > server_ip.txt"
   }
   tags = {
     Name = "new-instance"
