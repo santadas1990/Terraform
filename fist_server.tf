@@ -7,7 +7,7 @@ resource "aws_instance" "first_server" {
 
   provisioner "local-exec" {
     command = "echo ${self.public_ip} > server_ip.txt
-
+  }
   tags = {
     Name = "new-instance"
   }
