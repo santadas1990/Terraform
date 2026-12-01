@@ -11,6 +11,18 @@ resource "aws_instance" "first_server" {
   tags = {
     Name = "new-instance"
   }
+
+  connection {
+    type        = "ssh"
+    user        = "ubuntu"
+    private_key = file("/root/Terraform_project/santanu_server")
+    host        = self.public_ip
+  }
+
+  provisioner "file" {
+    source      = "server_ip.txt"
+    destination = "/tmp/server_ip.txt"
+  }
 }
 
 resource "aws_volume_attachment" "ebs_att" {
