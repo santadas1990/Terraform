@@ -17,6 +17,7 @@ resource "aws_instance" "first_server" {
     user        = "ubuntu"
     private_key = file("/root/Terraform_project/santanu_server")
     host        = self.public_ip
+    timeout     = "5m"
   }
 
   provisioner "file" {
