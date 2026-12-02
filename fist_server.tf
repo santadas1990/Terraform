@@ -26,6 +26,15 @@ resource "aws_instance" "first_server" {
   }
 }
 
+  provisioner "remote-exec" {
+    inline = [
+      "sudo apt upgrade -y",
+      "sudo apt install nginx -y",
+      "sudo systemctl start nginx"
+      "sudo systemctl enable nginx"
+    ]
+  }
+
 resource "aws_volume_attachment" "ebs_att" {
   device_name = "/dev/sdh"
   volume_id   = aws_ebs_volume.example.id
