@@ -24,17 +24,19 @@ resource "aws_instance" "first_server" {
     source      = "server_ip.txt"
     destination = "/tmp/server_ip.txt"
   }
-}
 
   provisioner "remote-exec" {
-    inline = [
-      "sudo apt upgrade -y",
-      "sudo apt install nginx -y",
-      "sudo systemctl start nginx"
-      "sudo systemctl enable nginx"
-    ]
-  }
+  inline = [
+    "sudo apt update -y",
+    "sudo apt upgrade -y",
+    "sudo apt install nginx -y",
+    "sudo systemctl enable nginx",
+    "sudo systemctl start nginx",
+    "sudo systemctl status nginx --no-pager"
+  ]
+}
 
+}
 resource "aws_volume_attachment" "ebs_att" {
   device_name = "/dev/sdh"
   volume_id   = aws_ebs_volume.example.id
