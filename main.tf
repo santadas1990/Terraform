@@ -26,9 +26,10 @@ resource "aws_instance" "first_server" {
     timeout     = "5m"
   }
 
-  provisioner "file" {
-    source      = "server_ip.txt"
-    destination = "/tmp/server_ip.txt"
+   provisioner "remote-exec" {
+    inline = [
+      "echo ${self.public_ip} > /tmp/server_ip.txt"
+    ]
   }
 
   provisioner "remote-exec" {
