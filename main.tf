@@ -11,9 +11,6 @@ resource "aws_instance" "first_server" {
   key_name               = "santanu-key"
   vpc_security_group_ids = ["sg-0b6d4adb659d5045b"]
 
-  provisioner "local-exec" {
-    command = "echo ${self.public_ip} > server_ip.txt"
-  }
   tags = {
     Name = "new-instance"
   }
@@ -24,6 +21,10 @@ resource "aws_instance" "first_server" {
     private_key = file("/root/Terraform_project/santanu_server")
     host        = self.public_ip
     timeout     = "5m"
+  }
+
+   provisioner "local-exec" {
+      command = "echo ${self.public_ip} > server_ip.txt"
   }
 
    provisioner "remote-exec" {
@@ -42,7 +43,6 @@ resource "aws_instance" "first_server" {
       "sudo systemctl status nginx --no-pager"
     ]
   }
-
 }
 resource "aws_volume_attachment" "ebs_att" {
   device_name = "/dev/sdh"
