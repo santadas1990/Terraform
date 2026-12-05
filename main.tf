@@ -1,8 +1,10 @@
+/* Not a starndard practice to assign variable
 variable "instance_type" {
   type        = string
   description = "EC2 instance type for the web server"
   default     = "t2.micro"
 }
+*/
 
 resource "aws_instance" "first_server" {
   ami                    = "ami-01efcd02dec460269"
