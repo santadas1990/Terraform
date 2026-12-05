@@ -1,5 +1,4 @@
+//its a variable decleration place. terraform.tfvars is a main content.
 variable "instance_type" {
   type        = string
-  description = "EC2 instance type for the web server"
-  default     = "t2.micro"
 }

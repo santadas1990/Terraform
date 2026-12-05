@@ -7,6 +7,7 @@ variable "instance_type" {
 */
 
 resource "aws_instance" "first_server" {
+
   ami                    = "ami-01efcd02dec460269"
   availability_zone      = "us-west-2a"
   instance_type          = var.instance_type
