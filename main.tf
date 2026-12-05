@@ -52,7 +52,7 @@ resource "aws_instance" "first_server" {
 resource "aws_volume_attachment" "ebs_att" {
   device_name = "/dev/sdh"
   volume_id   = aws_ebs_volume.example.id
-  instance_id = aws_instance.first_server.id
+  instance_id = each.value.id
 }
 
 resource "aws_ebs_volume" "example" {
