@@ -15,7 +15,7 @@ resource "aws_instance" "first_server" {
     Name = "new-instance"
   }
 
-  connection {
+ /* connection {
     type        = "ssh"
     user        = "ubuntu"
     private_key = file("/root/Terraform_project/santanu_server")
@@ -43,6 +43,7 @@ resource "aws_instance" "first_server" {
       "sudo systemctl status nginx --no-pager"
     ]
   }
+  */
 }
 resource "aws_volume_attachment" "ebs_att" {
   device_name = "/dev/sdh"
