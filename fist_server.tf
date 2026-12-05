@@ -1,7 +1,13 @@
+variable "instance_type" {
+  type        = string
+  description = "EC2 instance type for the web server"
+  default     = "t2.micro"
+}
+
 resource "aws_instance" "first_server" {
   ami                    = "ami-01efcd02dec460269"
   availability_zone      = "us-west-2a"
-  instance_type          = "t2.nano"
+  instance_type          = "var.instance_type"
   key_name               = "santanu-key"
   vpc_security_group_ids = ["sg-0b6d4adb659d5045b"]
 
