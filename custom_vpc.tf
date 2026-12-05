@@ -4,17 +4,17 @@ locals {
   # Define your custom subnets here
   custom_subnets = {
     public_web = {
-      cidr_block        = "172.31.0.0/20"
+      cidr_block        = "172.31.80.0/20"
       availability_zone = "us-west-2a"
       public            = true
     }
     private_app = {
-      cidr_block        = "172.31.64.0/20"
+      cidr_block        = "172.31.96.0/20"
       availability_zone = "us-west-2b"
       public            = false
     }
     private_db = {
-      cidr_block        = "172.31.128.0/20"
+      cidr_block        = "172.31.112.0/20"
       availability_zone = "us-west-2b"
       public            = false
     }
