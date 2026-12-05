@@ -7,16 +7,14 @@ variable "instance_type" {
 */
 
 resource "aws_instance" "first_server" {
-  for_each = var.instance_type
-
   ami                    = "ami-01efcd02dec460269"
   availability_zone      = "us-west-2a"
-  instance_type          = each.value
+  instance_type          = var.instance_type
   key_name               = "santanu-key"
   vpc_security_group_ids = ["sg-0b6d4adb659d5045b"]
 
   tags = {
-    Name = "each.key"
+    Name = "New-instance"
   }
 
  /* connection {
@@ -52,7 +50,7 @@ resource "aws_instance" "first_server" {
 resource "aws_volume_attachment" "ebs_att" {
   device_name = "/dev/sdh"
   volume_id   = aws_ebs_volume.example.id
-  instance_id = each.value.id
+  instance_id = aws_instance.first_server.id
 }
 
 resource "aws_ebs_volume" "example" {
