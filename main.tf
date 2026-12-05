@@ -7,15 +7,16 @@ variable "instance_type" {
 */
 
 resource "aws_instance" "first_server" {
+  for_each = var.instance_type
 
   ami                    = "ami-01efcd02dec460269"
   availability_zone      = "us-west-2a"
-  instance_type          = var.instance_type
+  instance_type          = each.value
   key_name               = "santanu-key"
   vpc_security_group_ids = ["sg-0b6d4adb659d5045b"]
 
   tags = {
-    Name = "new-instance"
+    Name = "each.key"
   }
 
  /* connection {
