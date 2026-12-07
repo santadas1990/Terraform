@@ -17,7 +17,7 @@ resource "aws_instance" "first_server" {
     Name = "New-instance"
   }
 
- /* connection {
+  /* connection {
     type        = "ssh"
     user        = "ubuntu"
     private_key = file("/root/Terraform_project/santanu_server")
