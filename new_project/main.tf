@@ -17,6 +17,6 @@ module "prod_bucket" {
 
 module "new_instance" {
   source      = "./modules/website"
-  bucket_name   = "santanu-tf-bucket"
+  bucket_name = "santanu-tf-bucket"
   environment = "prod"
 }
