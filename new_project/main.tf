@@ -1,10 +1,10 @@
 module "new_server" {
-  source = "./modules/website"
-  ami_code      = "${var.ami_code}"
+  source        = "./modules/website"
+  ami_code      = var.ami_code
   zone          = "${var.zone}}"
-  instance_type = "${var.instance_type}"
-  key_name = "${var.key.name}"
+  instance_type = var.instance_type
+  key_name      = var.key.name
   key           = file("/root/Terraform_project/santanu_server.pub")
 
- 
+
 }
