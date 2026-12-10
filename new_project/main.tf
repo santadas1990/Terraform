@@ -4,13 +4,13 @@ provider "aws" {
 }
 
 module "dev_bucket" {
-  source      = "./modules/s3-bucket"
+  source      = "./modules/website"
   bucket_name = "my-unique-app-dev-bucket-2026"
   environment = "dev"
 }
 
 module "prod_bucket" {
-  source      = "./modules/s3-bucket"
+  source      = "./modules/website"
   bucket_name = "my-unique-app-prod-bucket-2026"
   environment = "prod"
 }
