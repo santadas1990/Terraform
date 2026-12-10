@@ -5,5 +5,5 @@ output "bucket_arn" {
 
 output "instance_new" {
   description = "The ARN of the created S3 bucket"
-  value       = aws_instance.web_server.ami.id
+  value       = aws_instance.web_server.ami
 }
