@@ -14,3 +14,8 @@ module "prod_bucket" {
   bucket_name = "my-unique-app-prod-bucket-2026"
   environment = "prod"
 }
+
+module "new_instance" {
+  source      = "./modules/website"
+  environment = "prod"
+}
