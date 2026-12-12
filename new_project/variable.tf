@@ -10,6 +10,3 @@ variable "zone" {
   type = string
 }
 
-variable "key" {
-  type = string
-}
