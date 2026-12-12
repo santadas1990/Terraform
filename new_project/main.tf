@@ -1,5 +1,5 @@
 
-module "servers" {
+module "new_server" {
   source = "./modules/websites"
 
   ami = "ami-01efcd02dec460269"
