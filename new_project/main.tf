@@ -1,22 +1,11 @@
-#Configure the AWS Provider
-provider "aws" {
-  region = "us-west-2"
-}
 
-module "dev_bucket" {
-  source      = "./modules/website"
-  bucket_name = "my-unique-app-dev-bucket-2026"
-  environment = "dev"
-}
+module "servers" {
+  source = "./modules/websites"
 
-module "prod_bucket" {
-  source      = "./modules/website"
-  bucket_name = "my-unique-app-prod-bucket-2026"
-  environment = "prod"
-}
+  ami = "ami-01efcd02dec460269"
+  availability_zone = "us-west-2a"
+  instance_type = "t2.small"
+  public_key = file("${path.root}/santanu_server.pub")
 
-module "new_instance" {
-  source      = "./modules/website"
-  bucket_name   = "santanu-tf-bucket"
-  environment = "prod"
+
 }
