@@ -7,5 +7,4 @@ module "new_server" {
   instance_type = "t2.small"
   public_key = file("${path.root}/santanu_server.pub")
 
-
 }
