@@ -1,4 +1,4 @@
-instance_type = "ami-01efcd02dec460269"
-ami_code      = "t2.small"
+instance_type = "t2.small"
+ami_code      = "ami-01efcd02dec460269"
 zone          = "us-west-2a"
-key           = file("/root/Terraform_project/santanu_server.pub")
+
