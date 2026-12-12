@@ -7,6 +7,7 @@ resource "aws_instance" "first_server" {
   ami                    = var.ami_code
   availability_zone      = var.zone
   instance_type          = var.instance_type
+   key_name = aws_key_pair.san.key_name
   vpc_security_group_ids = ["sg-0b6d4adb659d5045b"]
 
   tags = {
