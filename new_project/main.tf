@@ -1,8 +1,9 @@
 module "new_server" {
   source = "./modules/website"
-  ami_code      = "ami-01efcd02dec460269"
-  zone          = "us-west-2a"
-  instance_type = "t2.small"
+  ami_code      = "${var.ami_code}"
+  zone          = "${var.zone}}"
+  instance_type = "${var.instance_type}"
+  key_name = "${var.key.name}"
   key           = file("/root/Terraform_project/santanu_server.pub")
 
  

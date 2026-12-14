@@ -1,5 +1,5 @@
 resource "aws_key_pair" "san2" {
-  key_name   = "santanu-key2"
+  key_name   = var.key_name
   public_key = var.key
 }
 
