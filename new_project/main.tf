@@ -3,7 +3,7 @@ module "new_server" {
   ami_code      = var.ami_code
   zone          = "${var.zone}}"
   instance_type = var.instance_type
-  key_name      = var.key.name
+  key_name      = var.key_name
   key           = file("/root/Terraform_project/santanu_server.pub")
 
 
