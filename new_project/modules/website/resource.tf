@@ -8,7 +8,7 @@ resource "aws_instance" "first_server" {
   availability_zone      = var.zone
   instance_type          = var.instance_type
   vpc_security_group_ids = ["sg-0b6d4adb659d5045b"]
-  key_name = aws_key_pair.san2.key_name
+  key_name               = aws_key_pair.san2.key_name
   tags = {
     Name = "New-instance"
   }
